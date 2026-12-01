@@ -73,7 +73,7 @@ RUN set -eux; \
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/Brioch/ComfyUI-MiniMaxH3-Preview.git
 
-RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --branch v0.8.0 https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git
+RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --branch v0.7.1 https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git
 
 RUN set -eux; \
     GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/chanon/comfyui-obvpm.git && \
@@ -152,30 +152,6 @@ RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clon
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/jalberty2018/ComfyUI-Viggle-Remake.git
 
-# Rebuild docs if DOCREBUILD is set
-# Reclone if clonebust is set
-ARG DOCREBUILD
-RUN echo "Rebuilding documentation: ${DOCREBUILD}"
-
-# Set Working Directory
-WORKDIR /
-
-# Clone the documentation repo and copy the required files in one layer.
-# Keeping these operations together prevents a stale clone layer from being reused
-# when a documentation filename changes upstream.
-RUN set -eux; \
-    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/jalberty2018/comfyui-docs.git /comfyui-docs && \
-    git -C /comfyui-docs sparse-checkout set --no-cone '/RunPod_configuration.md' '/ComfyUI_MiniMax_custom_nodes.md' '/ComfyUI_MiniMax_hardware.md' '/ComfyUI_MiniMax_image_setup.md' '/ComfyUI_MiniMax_resources.md' && \
-    GIT_TERMINAL_PROMPT=0 git -C /comfyui-docs -c http.version="$GIT_HTTP_VERSION" checkout && \
-    mkdir -p /docs && \
-    cp /comfyui-docs/RunPod_configuration.md /docs/RunPod_configuration.md && \
-    cp /comfyui-docs/ComfyUI_MiniMax_custom_nodes.md /docs/ComfyUI_MiniMax_custom_nodes.md && \
-    cp /comfyui-docs/ComfyUI_MiniMax_hardware.md /docs/ComfyUI_MiniMax_hardware.md && \
-    cp /comfyui-docs/ComfyUI_MiniMax_image_setup.md /docs/ComfyUI_MiniMax_image_setup.md && \
-    cp /comfyui-docs/ComfyUI_MiniMax_resources.md /docs/ComfyUI_MiniMax_resources.md && \
-    rm -rf /comfyui-docs
-
-
 WORKDIR /ComfyUI/custom_nodes/ComfyUI-RMBG
 # Rewrite any top-level CPU ORT refs to GPU ORT
 RUN set -eux; \
@@ -218,6 +194,29 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     -r ComfyUI-MiniMaxH3Mod/requirements.txt \
     -r ComfyUI-Omnichar/requirements.txt \
     -r ComfyUI_MiniMaxH3_Director/requirements.txt
+
+# Rebuild docs if DOCREBUILD is set
+# Reclone if clonebust is set
+ARG DOCREBUILD
+RUN echo "Rebuilding documentation & scripts: ${DOCREBUILD}"
+
+# Set Working Directory
+WORKDIR /
+
+# Clone the documentation repo and copy the required files in one layer.
+# Keeping these operations together prevents a stale clone layer from being reused
+# when a documentation filename changes upstream.
+RUN set -eux; \
+    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/jalberty2018/comfyui-docs.git /comfyui-docs && \
+    git -C /comfyui-docs sparse-checkout set --no-cone '/RunPod_configuration.md' '/ComfyUI_MiniMax_custom_nodes.md' '/ComfyUI_MiniMax_hardware.md' '/ComfyUI_MiniMax_image_setup.md' '/ComfyUI_MiniMax_resources.md' && \
+    GIT_TERMINAL_PROMPT=0 git -C /comfyui-docs -c http.version="$GIT_HTTP_VERSION" checkout && \
+    mkdir -p /docs && \
+    cp /comfyui-docs/RunPod_configuration.md /docs/RunPod_configuration.md && \
+    cp /comfyui-docs/ComfyUI_MiniMax_custom_nodes.md /docs/ComfyUI_MiniMax_custom_nodes.md && \
+    cp /comfyui-docs/ComfyUI_MiniMax_hardware.md /docs/ComfyUI_MiniMax_hardware.md && \
+    cp /comfyui-docs/ComfyUI_MiniMax_image_setup.md /docs/ComfyUI_MiniMax_image_setup.md && \
+    cp /comfyui-docs/ComfyUI_MiniMax_resources.md /docs/ComfyUI_MiniMax_resources.md && \
+    rm -rf /comfyui-docs
 
 # Add settings for lora manager 
 WORKDIR /ComfyUI/custom_nodes/ComfyUI-Lora-Manager
