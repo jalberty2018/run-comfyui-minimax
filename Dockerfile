@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # run-comfyui-minimax
-FROM ls250824/comfyui-runtime3:01122026
+FROM ls250824/comfyui-runtime3:09122026
 
 ENV MINIMAX_H3_LLAMA_SERVER="/opt/llama.cpp/bin/llama-server"
 
@@ -32,7 +32,17 @@ ARG GIT_HTTP_VERSION=HTTP/1.1
 # Separate layers retain successful clones when a later repository fails.
 # Sparse clones omit README media and redundant archives, including Git blobs.
 # Keep runtime assets, workflow examples/inputs, model files, and Git metadata.
-    RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/willmiao/ComfyUI-Lora-Manager.git
+# Exclude only the README screenshot; other media, refs and workflows serve the UI.
+RUN set -eux; \
+    export GIT_TERMINAL_PROMPT=0; \
+    git -c http.version="$GIT_HTTP_VERSION" clone \
+      --depth=1 --branch v1.2.9 --filter=blob:none --no-checkout \
+      https://github.com/willmiao/ComfyUI-Lora-Manager.git; \
+    git -C ComfyUI-Lora-Manager -c http.version="$GIT_HTTP_VERSION" \
+      sparse-checkout set --no-cone \
+      '/*' '!/static/images/screenshot.png'; \
+    git -C ComfyUI-Lora-Manager -c http.version="$GIT_HTTP_VERSION" checkout
+
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/yolain/ComfyUI-Easy-Use.git
 
 RUN set -eux; \
@@ -238,7 +248,7 @@ EXPOSE 8188 9000
 # Licenses differ by component; see THIRD_PARTY_NOTICES.md.
 # Clear any inherited blanket license label for the assembled image.
 # Labels
-LABEL org.opencontainers.image.title="ComfyUI 0.47.0 for MiniMax H3 inference" \
+LABEL org.opencontainers.image.title="ComfyUI 0.48.0 for MiniMax H3 inference" \
       org.opencontainers.image.description="ComfyUI + internal manager + flash-attn + sageattention + onnxruntime-gpu + torch_generic_nms + code-server + civitai downloader + huggingface_hub + custom_nodes" \
       org.opencontainers.image.source="https://hub.docker.com/r/ls250824/run-comfyui-minimax" \
       org.opencontainers.image.licenses=""
