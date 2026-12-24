@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # run-comfyui-minimax
-FROM ls250824/comfyui-runtime3:15122026
+FROM ls250824/comfyui-runtime3:24122026
 
 ENV MINIMAX_H3_LLAMA_SERVER="/opt/llama.cpp/bin/llama-server"
 
@@ -75,6 +75,12 @@ RUN set -eux; \
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/Jalen-Brunson/ComfyUI-MiniMax-H3-PDD-Acc.git
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/duckyshell/ComfyUI-MiniMaxH3-FirstBlockCache.git
+
+# Skip README demos and comparison images, including their Git blobs.
+RUN set -eux; \
+    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/knoic/ComfyUI-MiniMaxH3-PrefixStream.git && \
+    git -C ComfyUI-MiniMaxH3-PrefixStream sparse-checkout set --no-cone '/*' '!/assets/readme/' '!/assets/ref2v/' && \
+    GIT_TERMINAL_PROMPT=0 git -C ComfyUI-MiniMaxH3-PrefixStream -c http.version="$GIT_HTTP_VERSION" checkout
 
 RUN set -eux; \
     GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/cicalooo/ComfyUI-H3-PowerLoraStack.git && \
@@ -202,6 +208,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     -r comfyui-model-linker/requirements.txt \
     -r Comfyui_Minimax_h3_latent_Upscaler/requirements.txt \
     -r ComfyUI-MiniMaxH3Mod/requirements.txt \
+    -r ComfyUI-MiniMaxH3-PrefixStream/requirements.txt \
     -r ComfyUI-Omnichar/requirements.txt \
     -r ComfyUI_MiniMaxH3_Director/requirements.txt
 
@@ -248,7 +255,7 @@ EXPOSE 8188 9000
 # Licenses differ by component; see THIRD_PARTY_NOTICES.md.
 # Clear any inherited blanket license label for the assembled image.
 # Labels
-LABEL org.opencontainers.image.title="ComfyUI 0.48.0 for MiniMax H3 inference" \
+LABEL org.opencontainers.image.title="ComfyUI ${COMFYUI_VERSION} for MiniMax H3 inference" \
       org.opencontainers.image.description="ComfyUI + internal manager + flash-attn + sageattention + onnxruntime-gpu + torch_generic_nms + code-server + civitai downloader + huggingface_hub + custom_nodes" \
       org.opencontainers.image.source="https://hub.docker.com/r/ls250824/run-comfyui-minimax" \
       org.opencontainers.image.licenses=""
