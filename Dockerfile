@@ -101,11 +101,6 @@ RUN set -eux; \
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/T8mars/comfyui-minimax-h3-audio-T8.git
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/x3bits/ComfyUI-Power-Flow.git
 
-RUN set -eux; \
-    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/chanon/comfyui-obvpm-timeline.git && \
-    git -C comfyui-obvpm-timeline sparse-checkout set --no-cone '/*' '!/assets/timeline-node.png' && \
-    GIT_TERMINAL_PROMPT=0 git -C comfyui-obvpm-timeline -c http.version="$GIT_HTTP_VERSION" checkout
-
 # Skip example media and the bundled archive, including their Git blobs.
 RUN set -eux; \
     GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod && \
@@ -132,11 +127,6 @@ RUN set -eux; \
     GIT_TERMINAL_PROMPT=0 git -C ComfyUI_MiniMaxH3_Director -c http.version="$GIT_HTTP_VERSION" checkout
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/jalberty2018/ComfyUI-sol-attn.git
-
-RUN set -eux; \
-    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/jalberty2018/ComfyUI-H3-Multishot.git && \
-    git -C ComfyUI-H3-Multishot sparse-checkout set --no-cone '/*' '!/samples/H3_multishot_presenter_demo.mp4' && \
-    GIT_TERMINAL_PROMPT=0 git -C ComfyUI-H3-Multishot -c http.version="$GIT_HTTP_VERSION" checkout
 
 RUN set -eux; \
     GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/jalberty2018/ComfyUI_Qwen_H3_Prompt.git && \
