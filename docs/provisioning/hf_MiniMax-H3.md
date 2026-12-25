@@ -160,3 +160,9 @@ hf download Kijai/MiniMax-H3-TAE \
   vae_approx/taeh3.safetensors \
   --local-dir /workspace/ComfyUI/models
 ```
+
+## Optional H3 CrispVAE with encoder
+
+~~~bash
+hf download indhic-ai/MiniMax-H3-CrispVAE minimax_h3_crispvae_enc_int8_convrot.safetensors --local-dir /workspace/ComfyUI/models/vae
+~~~

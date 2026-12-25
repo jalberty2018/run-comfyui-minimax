@@ -102,6 +102,8 @@ RUN set -eux; \
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer.git
 
+RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/dheeai/ComfyUI-H3-CrispVAE.git
+
 RUN set -eux; \
     GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director && \
     git -C ComfyUI_MiniMaxH3_Director sparse-checkout set --no-cone '/*' '!/docs/screenshot.png' && \
