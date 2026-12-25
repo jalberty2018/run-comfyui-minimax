@@ -87,16 +87,9 @@ RUN set -eux; \
     git -C ComfyUI-H3-PowerLoraStack sparse-checkout set --no-cone '/*' '!/assets/stack.png' && \
     GIT_TERMINAL_PROMPT=0 git -C ComfyUI-H3-PowerLoraStack -c http.version="$GIT_HTTP_VERSION" checkout
 
-RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/Brioch/ComfyUI-MiniMaxH3-Preview.git
+RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --branch v1.0.0 https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git
 
-RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --branch v0.7.1 https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git
-
-RUN set -eux; \
-    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/chanon/comfyui-obvpm.git && \
-    git -C comfyui-obvpm sparse-checkout set --no-cone '/*' '!/assets/*.png' '!/assets/*.jpg' '!/assets/*.gif' '!/assets/*.webp' && \
-    GIT_TERMINAL_PROMPT=0 git -C comfyui-obvpm -c http.version="$GIT_HTTP_VERSION" checkout
-
-    RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/ethanfel/ComfyUI-H3-Qwen3VL-TextGen.git
+RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/ethanfel/ComfyUI-H3-Qwen3VL-TextGen.git
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/T8mars/comfyui-minimax-h3-audio-T8.git
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/x3bits/ComfyUI-Power-Flow.git
@@ -108,6 +101,11 @@ RUN set -eux; \
     GIT_TERMINAL_PROMPT=0 git -C ComfyUI-MiniMaxH3Mod -c http.version="$GIT_HTTP_VERSION" checkout
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer.git
+
+RUN set -eux; \
+    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director && \
+    git -C ComfyUI_MiniMaxH3_Director sparse-checkout set --no-cone '/*' '!/docs/screenshot.png' && \
+    GIT_TERMINAL_PROMPT=0 git -C ComfyUI_MiniMaxH3_Director -c http.version="$GIT_HTTP_VERSION" checkout
 
 # Clone jalberty2018 repositories
 
@@ -121,10 +119,6 @@ RUN set -eux; \
     git -C comfyui-model-linker sparse-checkout set --no-cone '/*' '!/demo.mp4' '!/model-linker.png' && \
     GIT_TERMINAL_PROMPT=0 git -C comfyui-model-linker -c http.version="$GIT_HTTP_VERSION" checkout
 
-RUN set -eux; \
-    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/jalberty2018/ComfyUI_MiniMaxH3_Director.git && \
-    git -C ComfyUI_MiniMaxH3_Director sparse-checkout set --no-cone '/*' '!/docs/screenshot.png' && \
-    GIT_TERMINAL_PROMPT=0 git -C ComfyUI_MiniMaxH3_Director -c http.version="$GIT_HTTP_VERSION" checkout
 
 RUN set -eux; GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 https://github.com/jalberty2018/ComfyUI-sol-attn.git
 
