@@ -107,7 +107,7 @@ RUN set -eux; \
 
 # Skip README demos and comparison images, including their Git blobs.
 RUN set -eux; \
-    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --branch v2.9.0 --filter=blob:none --no-checkout https://github.com/jalberty2018/ComfyUI-MiniMaxH3-PrefixStream.git && \
+    GIT_TERMINAL_PROMPT=0 git -c http.version="$GIT_HTTP_VERSION" clone --depth=1 --filter=blob:none --no-checkout https://github.com/jalberty2018/ComfyUI-MiniMaxH3-PrefixStream.git && \
     git -C ComfyUI-MiniMaxH3-PrefixStream sparse-checkout set --no-cone '/*' '!/assets/readme/' '!/assets/ref2v/' && \
     GIT_TERMINAL_PROMPT=0 git -C ComfyUI-MiniMaxH3-PrefixStream -c http.version="$GIT_HTTP_VERSION" checkout
 
