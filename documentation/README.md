@@ -62,7 +62,7 @@ civitai_red <VERSION_ID> /workspace/ComfyUI/models/loras
 ## Clean up  
 
 ```bash
-rm -rf /workspace/output/ /workspace/input/ /workspace/ComfyUI/output/ /workspace/ComfyUI/input/ /workspace/ComfyUI/models/loras/  /workspace/ComfyUI/models/refmods/
+rm -rf /workspace/output/ /workspace/input/ /workspace/ComfyUI/output/ /workspace/ComfyUI/input/ /workspace/ComfyUI/models/loras/  /workspace/ComfyUI/models/refmods/ orkspace/ComfyUI/temp/
 ```
 
 ## Utilities  
@@ -100,4 +100,3 @@ python /workspace/test/test_llama_cpp_python.py
 python /workspace/test/test_llama_cpp_qwen_chat.py
 python /workspace/test/test_llama_cpp_qwen.py
 ```
-

@@ -2,7 +2,7 @@
 
 Create video with native audio from reference images, video or audio while preserving a subject, character or style. Ref2VA, the local Qwen enhancer, VAEs, LoRAs, nodes and workflows are provisioned automatically.
 
-**Uncensored prompting:** MiniMax uses an uncensored Heretic Qwen-VL text encoder. The fast local enhancer is a separate uncensored Qwen3.8-27B GGUF model. They add no extra prompt-filtering layer. Users remain responsible for model use and generated content.
+**Uncensored prompting:** MiniMax uses an uncensored Heretic Qwen-VL text encoder. The fast local enhancer is a separate Qwen4-35B-A3B-heretic-uncensored-Q4_K_M GGUF model. They add no extra prompt-filtering layer. Users remain responsible for model use and generated content.
 
 **Input assessment:** Qwen-VL evaluates text, images and video.
 
@@ -14,7 +14,7 @@ Choose Ref2VA to preserve a subject or style from reference images, video or aud
 
 | Option | Best for | Trade-off |
 |---|---|---|
-| **Uncensored Qwen-VL (Qwen3.8) + `llama.cpp` — this template** | Fast local prompt generation | Larger download and more RAM |
+| **Uncensored Qwen-VL (Qwen4.0) + `llama.cpp` — this template** | Fast local prompt generation | Larger download and more RAM |
 | [No enhancement — choose base](https://console.runpod.io/deploy?template=6qtfx7lxgc&ref=se4tkc5o) | Writing prompts yourself | Smallest download |
 
 Prompt enhancement is optional and does not change the Ref2VA diffusion model.

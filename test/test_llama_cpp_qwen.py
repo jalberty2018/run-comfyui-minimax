@@ -3,12 +3,10 @@ import shutil
 import subprocess
 from pathlib import Path
 
-# See docs/provisioning/hf_vlm.md for download information
-
 NATIVE_ROOT = Path("/opt/llama.cpp").resolve()
 COMFYUI_ROOT = Path("/workspace/ComfyUI")
-DEFAULT_MODEL = COMFYUI_ROOT / "models/LLM/Qwen3.8/qwen3.8-27b-uncensored-fp8-q4_k_m.gguf"
-DEFAULT_MMPROJ = COMFYUI_ROOT / "models/LLM/Qwen3.8/mmproj-F16.gguf"
+DEFAULT_MODEL = COMFYUI_ROOT / "models/LLM/Qwen4/Qwen4-35B-A3B-heretic-uncensored-Q4_K_M.gguf"
+DEFAULT_MMPROJ = COMFYUI_ROOT / "models/LLM/Qwen4/mmproj-Qwen4-35B-A3B-heretic-uncensored-BF16.gguf"
 DEFAULT_IMAGE = COMFYUI_ROOT / "input/example.png"
 
 def require_file(variable: str, default: Path, description: str) -> Path:

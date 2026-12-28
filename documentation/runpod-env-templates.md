@@ -66,6 +66,7 @@ WORKFLOW10=https://provisioning.rozenlaan.site/minimax/prompt-generator-tail-pod
 WORKFLOW11=https://provisioning.rozenlaan.site/minimax/fl2va/Pikaflex-fl2va-pod.json
 WORKFLOW12=https://provisioning.rozenlaan.site/minimax/fl2va/Pikaflex-t2va-pod.json
 WORKFLOW13=https://provisioning.rozenlaan.site/minimax/fl2va/Hyperflow-fl2va-encrypt-pod.json
+WORKFLOW14=https://provisioning.rozenlaan.site/minimax/fl2va/Hyperflow-fl2va-prefixstream-pod.json
 ```
 
 ### MiniMax-H3 Base FL2VA with QWEN prompt generator provisioning
@@ -101,12 +102,12 @@ HF_MODEL_HVRAM_FILE_DIR3=models/hyperflow
 HF_MODEL_LVRAM_FILE3=drbaph/Hyperflow-Comfyui
 HF_MODEL_LVRAM_FILE_FILENAME3=custom_node_hyperflow_8step_v1.0_comfyui_pruned.safetensors
 HF_MODEL_LVRAM_FILE_DIR3=models/hyperflow
-HF_MODEL_FILE1=theresa00l/Qwen3.8-27B-Uncensored-FP8-Q4_K_M-GGUF
-HF_MODEL_FILE_FILENAME1=qwen3.8-27b-uncensored-fp8-q4_k_m.gguf
-HF_MODEL_FILE_DIR1=models/LLM/Qwen3.8
-HF_MODEL_FILE2=unsloth/Qwen3.8-27B-GGUF
-HF_MODEL_FILE_FILENAME2=mmproj-F16.gguf
-HF_MODEL_FILE_DIR2=models/LLM/Qwen3.8
+HF_MODEL_FILE1=aimeri/Qwen4-35B-A3B-heretic-uncensored-GGUF
+HF_MODEL_FILE_FILENAME1=Qwen4-35B-A3B-heretic-uncensored-Q4_K_M.gguf
+HF_MODEL_FILE_DIR1=models/LLM/Qwen4
+HF_MODEL_FILE2=aimeri/Qwen4-35B-A3B-heretic-uncensored-GGUF
+HF_MODEL_FILE_FILENAME2=mmproj-Qwen4-35B-A3B-heretic-uncensored-BF16.gguf
+HF_MODEL_FILE_DIR2=models/LLM/Qwen4
 HF_MODEL_LORA4=Comfy-Org/MiniMax-H3
 HF_MODEL_LORA_FILENAME4=loras/pika_h3_flex_fl2va_v1_bf16.safetensors
 WORKFLOW1=https://provisioning.rozenlaan.site/minimax/fl2va/fl2va-pod.json
@@ -122,6 +123,7 @@ WORKFLOW10=https://provisioning.rozenlaan.site/minimax/fl2va/prompt-generator-qw
 WORKFLOW11=https://provisioning.rozenlaan.site/minimax/fl2va/Pikaflex-fl2va-prompt-generator-qwenvl-pod.json
 WORKFLOW12=https://provisioning.rozenlaan.site/minimax/fl2va/Pikaflex-t2va-prompt-generator-qwenvl-pod.json
 WORKFLOW13=https://provisioning.rozenlaan.site/minimax/fl2va/Hyperflow-fl2va-prompt-generator-qwenvl-encrypt-pod.json
+WORKFLOW14=https://provisioning.rozenlaan.site/minimax/fl2va/Hyperflow-fl2va-prefixstream-pg-qwenvl-pod.json
 ```
 
 ### MiniMax-H3 Base Ref2VA
@@ -164,6 +166,7 @@ WORKFLOW8=https://provisioning.rozenlaan.site/minimax/ref2va/Pikaflex-ref2va-pro
 WORKFLOW9=https://provisioning.rozenlaan.site/minimax/ref2va/Pikaflex-ref2va-refmod-pod.json
 WORKFLOW10=https://provisioning.rozenlaan.site/minimax/ref2va/Pikaflex-character-sheet-designer-pod.json
 WORKFLOW11=https://provisioning.rozenlaan.site/minimax/ref2va/Hyperflow-ref2va-prompt-builder-encrypt-pod.json
+WORKFLOW12=https://provisioning.rozenlaan.site/minimax/ref2va/Hyperflow-ref2va-prefixstream-pod.json
 ```
 
 ### MiniMax-H3 Base Ref2VA with QWEN prompt enhancement
@@ -193,12 +196,12 @@ HF_MODEL_HVRAM_FILE_DIR4=models/hyperflow
 HF_MODEL_LVRAM_FILE4=drbaph/Hyperflow-Comfyui
 HF_MODEL_LVRAM_FILE_FILENAME4=custom_node_hyperflow_8step_v1.0_comfyui_pruned.safetensors
 HF_MODEL_LVRAM_FILE_DIR4=models/hyperflow
-HF_MODEL_FILE1=theresa00l/Qwen3.8-27B-Uncensored-FP8-Q4_K_M-GGUF
-HF_MODEL_FILE_FILENAME1=qwen3.8-27b-uncensored-fp8-q4_k_m.gguf
-HF_MODEL_FILE_DIR1=models/LLM/Qwen3.8
-HF_MODEL_FILE2=unsloth/Qwen3.8-27B-GGUF
-HF_MODEL_FILE_FILENAME2=mmproj-F16.gguf
-HF_MODEL_FILE_DIR2=models/LLM/Qwen3.8
+HF_MODEL_FILE1=aimeri/Qwen4-35B-A3B-heretic-uncensored-GGUF
+HF_MODEL_FILE_FILENAME1=Qwen4-35B-A3B-heretic-uncensored-Q4_K_M.gguf
+HF_MODEL_FILE_DIR1=models/LLM/Qwen4
+HF_MODEL_FILE2=aimeri/Qwen4-35B-A3B-heretic-uncensored-GGUF
+HF_MODEL_FILE_FILENAME2=mmproj-Qwen4-35B-A3B-heretic-uncensored-BF16.gguf
+HF_MODEL_FILE_DIR2=models/LLM/Qwen4
 HF_MODEL_LORA1=Comfy-Org/MiniMax-H3
 HF_MODEL_LORA_FILENAME1=loras/pika_h3_flex_ref2va_v1_bf16.safetensors
 WORKFLOW1=https://provisioning.rozenlaan.site/minimax/ref2va/ref2va-pod.json
@@ -301,6 +304,7 @@ WORKFLOW13=https://provisioning.rozenlaan.site/minimax/prompt-generator-tail-pod
 WORKFLOW14=https://provisioning.rozenlaan.site/minimax/fl2va/Pikaflex-fl2va-prompt-generator-qwenvl-pod.json
 WORKFLOW15=https://provisioning.rozenlaan.site/minimax/fl2va/Pikaflex-t2va-prompt-generator-qwenvl-pod.json
 WORKFLOW16=https://provisioning.rozenlaan.site/minimax/fl2va/Hyperflow-fl2va-prompt-generator-qwenvl-encrypt-pod.json
+WORKFLOW17=https://provisioning.rozenlaan.site/minimax/fl2va/Hyperflow-fl2va-prefixstream-pg-qwenvl-pod.json
 ```
 
 ### MiniMax-H3 Base Ref2VA

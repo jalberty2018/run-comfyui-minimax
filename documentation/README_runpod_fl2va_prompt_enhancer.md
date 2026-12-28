@@ -2,7 +2,7 @@
 
 Generate video with native audio from text, a still image, or first and last frames. FL2VA, the local Qwen enhancer, VAEs, LoRAs, nodes and workflows are provisioned automatically.
 
-**Uncensored prompting:** MiniMax uses an uncensored Heretic Qwen-VL text encoder. The fast local enhancer is a separate uncensored Qwen3.8-27B GGUF model. They add no extra prompt-filtering layer. Users remain responsible for model use and generated content.
+**Uncensored prompting:** MiniMax uses an uncensored Heretic Qwen-VL text encoder. The fast local enhancer is a separate Qwen4-35B-A3B-heretic-uncensored-Q4_K_M GGUF model. They add no extra prompt-filtering layer. Users remain responsible for model use and generated content.
 
 **Input assessment:** Qwen-VL evaluates text, images and video.
 
@@ -14,7 +14,7 @@ Choose FL2VA for text-to-video, image-to-video, or first/last-frame video. Choos
 
 | Option | Best for | Trade-off |
 |---|---|---|
-| **Uncensored Qwen-VL (Qwen3.8) + `llama.cpp` — this template** | Fast local prompt generation | Larger download and more RAM |
+| **Uncensored Qwen-VL (Qwen4) + `llama.cpp` — this template** | Fast local prompt generation | Larger download and more RAM |
 | [No enhancement — choose base](https://console.runpod.io/deploy?template=v7b5g03csk&ref=se4tkc5o) | Writing prompts yourself | Smallest download |
 
 Prompt enhancement is optional and does not change the FL2VA diffusion model.

@@ -14,7 +14,7 @@ Choose Ref2VA to preserve a subject or style from reference images, video or aud
 
 | Option | Best for | Trade-off |
 |---|---|---|
-| [Uncensored Qwen-VL (Qwen3.8) + `llama.cpp`](https://console.runpod.io/hub/template/pcsqepl6kt?ref=se4tkc5o) | Fast local prompt generation | Larger download and more RAM |
+| [Uncensored Qwen-VL (Qwen4) + `llama.cpp`](https://console.runpod.io/hub/template/pcsqepl6kt?ref=se4tkc5o) | Fast local prompt generation | Larger download and more RAM |
 | **No enhancement — use this template** | Writing prompts yourself | Smallest download |
 
 Prompt enhancement is optional and does not change the Ref2VA diffusion model.

@@ -14,7 +14,7 @@ Choose FL2VA for text-to-video, image-to-video, or first/last-frame video. Choos
 
 | Option | Best for | Trade-off |
 |---|---|---|
-| [Uncensored Qwen-VL (Qwen3.8) + `llama.cpp`](https://console.runpod.io/hub/template/a1nkufhzxq?ref=se4tkc5o) | Fast local prompt generation | Larger download and more RAM |
+| [Uncensored Qwen-VL (Qwen4) + `llama.cpp`](https://console.runpod.io/hub/template/a1nkufhzxq?ref=se4tkc5o) | Fast local prompt generation | Larger download and more RAM |
 | **No enhancement — use this template** | Writing prompts yourself | Smallest download |
 
 Prompt enhancement is optional and does not change the FL2VA diffusion model.
